@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed Hadi Ul Hassan – Healthcare Operations Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        media="print" onload="this.media='all'">
+    <style>
+        /* ===== ROOT: DARK THEME ===== */
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8C97A;
+            --gold-dim: rgba(201, 168, 76, 0.14);
+            --gold-glow: rgba(201, 168, 76, 0.25);
+            --teal: #2DD4BF;
+            --teal-dim: rgba(45, 212, 191, 0.12);
+
+            --bg: #090C13;
+            --bg2: #0F1320;
+            --bg3: #161B2B;
+            --surface: #1A2030;
+            --surface2: #222840;
+            --border: rgba(255, 255, 255, 0.07);
+            --border-gold: rgba(201, 168, 76, 0.28);
+            --text: #DDE1EE;
+            --text-muted: #8390A8;
+            --text-dim: #4E5870;
+            --heading: #EFF1FA;
+            --shadow: rgba(0, 0, 0, 0.55);
+            --nav-bg: rgba(9, 12, 19, 0.82);
+        }
+
+        /* ===== LIGHT THEME — warm ivory + deep navy ===== */
+        [data-theme="light"] {
+            --gold: #9A6B10;
+            --gold-light: #B8862A;
+            --gold-dim: rgba(154, 107, 16, 0.10);
+            --gold-glow: rgba(154, 107, 16, 0.15);
+            --teal: #0B7A6A;
+
+            --bg: #FDFAF3;
+            --bg2: #F5F0E4;
+            --bg3: #EDE7D6;
+            --surface: #FFFFFF;
+            --surface2: #F8F4EC;
+            --border: rgba(30, 35, 60, 0.09);
+            --border-gold: rgba(154, 107, 16, 0.25);
+            --text: #1B2038;
+            --text-muted: #485070;
+            --text-dim: #909AB8;
+            --heading: #0C1128;
+            --shadow: rgba(18, 25, 55, 0.09);
+            --nav-bg: rgba(253, 250, 243, 0.90);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background 0.4s, color 0.4s;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9000;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+            opacity: 0.35;
+        }
+
+        /* ===== NAVBAR ===== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--nav-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+            transition: padding 0.35s, background 0.4s, border-color 0.4s;
+        }
+
+        .nav-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--heading);
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .nav-brand .brand-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 0.85rem;
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .nav-brand .brand-dot {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.6rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.77rem;
+            font-weight: 500;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-links a i {
+            font-size: 0.65rem;
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: var(--surface);
+            border: 1px solid var(--border-gold);
+            border-radius: 50px;
+            padding: 0.38rem 0.9rem;
+            cursor: pointer;
+            color: var(--gold);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--gold-dim);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 8rem 2.5rem 5rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 65% 55% at 75% 35%, rgba(201, 168, 76, 0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 45% 65% at 15% 85%, rgba(45, 212, 191, 0.05) 0%, transparent 65%);
+            transition: background 0.4s;
+        }
+
+        [data-theme="light"] .hero-bg {
+            background:
+                radial-gradient(ellipse 65% 55% at 75% 35%, rgba(154, 107, 16, 0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 45% 65% at 15% 85%, rgba(11, 122, 106, 0.04) 0%, transparent 65%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 100%);
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1120px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 620px;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeUp 1s 0.2s ease both;
+        }
+
+        .hero-image-container {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1;
+            position: relative;
+            border-radius: 24% 76% 70% 30% / 30% 30% 70% 70%;
+            background: linear-gradient(135deg, var(--gold-dim), var(--teal-dim));
+            border: 2px solid var(--border-gold);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+
+            50% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            }
+
+            100% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+            transition: all 0.5s ease;
+        }
+
+        .hero-image-container:hover {
+            transform: scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 25px 60px var(--gold-glow);
+        }
+
+        .hero-image-container:hover img {
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .hero-visual::after {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--gold-dim);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-gold);
+            border-radius: 50px;
+            padding: 0.45rem 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s ease both;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.2rem, 9vw, 7rem);
+            font-weight: 300;
+            line-height: 1.02;
+            color: var(--heading);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            animation: fadeUp 0.8s 0.15s ease both;
+        }
+
+        .hero-name em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-title {
+            font-family: 'DM Mono', monospace;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            color: var(--teal);
+            letter-spacing: 0.08em;
+            margin-bottom: 1.75rem;
+            animation: fadeUp 0.8s 0.3s ease both;
+            min-height: 1.4em;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--teal);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .hero-bio {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 570px;
+            line-height: 1.85;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.8s 0.45s ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.8s 0.6s ease both;
+        }
+
+        .hero-social-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            animation: fadeUp 0.8s 0.75s ease both;
+        }
+
+        .hero-social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            transition: color 0.3s;
+        }
+
+        .hero-social-link i {
+            font-size: 1rem;
+        }
+
+        .hero-social-link:hover {
+            color: var(--gold);
+        }
+
+        .hero-social-divider {
+            width: 1px;
+            height: 16px;
+            background: var(--border);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.78rem 1.75rem;
+            border-radius: 5px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        [data-theme="light"] .btn-gold {
+            color: #1B2038;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px var(--gold-glow);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: var(--gold-dim);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-right: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item:hover {
+            background: var(--surface);
+        }
+
+        .stat-icon {
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2.5rem;
+        }
+
+        .section-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--gold);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .section-label i {
+            font-size: 0.75rem;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-gold), transparent);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            color: var(--heading);
+            line-height: 1.1;
+            margin-bottom: 3rem;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        /* ===== ABOUT ===== */
+        #about {
+            background: var(--bg3);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 2.25rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        [data-theme="light"] .about-card {
+            box-shadow: 0 2px 20px rgba(154, 107, 16, 0.06);
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold), var(--teal), transparent);
+        }
+
+        .about-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 20px var(--gold-glow);
+            background: var(--bg2);
+        }
+
+        .about-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 0.2rem;
+        }
+
+        .about-card .role {
+            font-size: 0.78rem;
+            color: var(--teal);
+            letter-spacing: 0.07em;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .about-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .about-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .about-meta-item .meta-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 0.72rem;
+            flex-shrink: 0;
+        }
+
+        .about-meta-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .about-meta-item a:hover {
+            color: var(--gold);
+        }
+
+        .about-text p {
+            font-size: 1.03rem;
+            color: var(--text-muted);
+            line-height: 1.88;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p strong {
+            color: var(--heading);
+        }
+
+        .award-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            padding: 0.8rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+        }
+
+        .about-highlight {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.6rem 0.85rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        [data-theme="light"] .about-highlight {
+            background: var(--surface2);
+        }
+
+        .about-highlight i {
+            color: var(--gold);
+            font-size: 0.76rem;
+            width: 14px;
+            flex-shrink: 0;
+        }
+
+        .about-highlight:hover {
+            border-color: var(--border-gold);
+            color: var(--text);
+        }
+
+        /* ===== TIMELINE ===== */
+        #experience {
+            background: var(--bg);
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, var(--gold), var(--teal), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.65s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            grid-column: 1;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(odd) .exp-tags {
+            justify-content: flex-end;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            grid-column: 3;
+        }
+
+        .timeline-item:nth-child(even) .timeline-empty {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .timeline-dot {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 2rem;
+            z-index: 2;
+        }
+
+        .timeline-dot-inner {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 1px var(--gold), 0 0 20px var(--gold-glow);
+            transition: border-color 0.4s;
+        }
+
+        .timeline-content {
+            padding: 0 2rem;
+        }
+
+        .exp-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="light"] .exp-card {
+            box-shadow: 0 2px 12px rgba(18, 25, 55, 0.04);
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--teal));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .exp-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px var(--shadow);
+        }
+
+        .exp-card:hover::before {
+            opacity: 1;
+        }
+
+        .exp-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .exp-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.25rem;
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .timeline-item:nth-child(odd) .exp-header {
+            flex-direction: row-reverse;
+        }
+
+        .exp-company {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .exp-role {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .exp-period {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .exp-period i {
+            color: var(--teal);
+        }
+
+        .exp-bullets {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .exp-bullets li {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            padding: 0.2rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .exp-bullets li::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+            margin-top: 0.55rem;
+        }
+
+        .timeline-item:nth-child(odd) .exp-bullets li {
+            flex-direction: row-reverse;
+        }
+
+        .exp-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .exp-tag {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.22rem 0.65rem;
+            font-size: 0.71rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .exp-tag i {
+            font-size: 0.65rem;
+            color: var(--gold);
+        }
+
+        /* ===== SKILLS ===== */
+        #skills {
+            background: var(--bg2);
+        }
+
+        .skills-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(26, 32, 48, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.55s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="light"] .skill-category {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(154, 107, 16, 0.15);
+            box-shadow: 0 10px 30px rgba(154, 107, 16, 0.08);
+        }
+
+        .skill-category.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-category:hover {
+            border-color: var(--border-gold);
+        }
+
+        .skill-cat-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-cat-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+
+        .skill-cat-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--heading);
+            font-weight: 500;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.79rem;
+            color: var(--text-muted);
+            cursor: default;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .skill-tag i {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            transition: color 0.25s;
+        }
+
+        .skill-tag:hover {
+            background: var(--gold-dim);
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: scale(1.04) translateY(-1px);
+            box-shadow: 0 4px 14px var(--gold-glow);
+        }
+
+        .skill-tag:hover i {
+            color: var(--gold);
+        }
+
+        .skill-tag.large {
+            font-size: 0.88rem;
+            padding: 0.35rem 0.9rem;
+            font-weight: 500;
+        }
+
+        .skill-tag.medium {
+            font-size: 0.82rem;
+        }
+
+        /* ===== CERTS ===== */
+        #certifications {
+            background: var(--bg3);
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .cert-card {
+            background: rgba(26, 32, 48, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(15px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="light"] .cert-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(154, 107, 16, 0.15);
+            box-shadow: 0 8px 20px rgba(154, 107, 16, 0.06);
+        }
+
+        .cert-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cert-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 26px var(--shadow);
+        }
+
+        .cert-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.05rem;
+        }
+
+        .cert-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--heading);
+            margin-bottom: 0.35rem;
+            line-height: 1.4;
+        }
+
+        .cert-issuer {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .cert-issuer i {
+            color: var(--teal);
+            font-size: 0.68rem;
+        }
+
+        .cert-date {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.71rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .cert-date i {
+            font-size: 0.68rem;
+        }
+
+        /* ===== EDUCATION ===== */
+        #education {
+            background: var(--bg);
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .edu-card {
+            background: rgba(26, 32, 48, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(15px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="light"] .edu-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(154, 107, 16, 0.15);
+            box-shadow: 0 10px 30px rgba(154, 107, 16, 0.08);
+        }
+
+        .edu-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .edu-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--gold-dim) 0%, transparent 70%);
+        }
+
+        .edu-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .edu-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .edu-degree {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.22rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 0.35rem;
+        }
+
+        .edu-school {
+            font-size: 0.84rem;
+            color: var(--teal);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .edu-school i {
+            font-size: 0.76rem;
+        }
+
+        .edu-period {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.73rem;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .edu-period i {
+            color: var(--gold);
+            font-size: 0.68rem;
+        }
+
+        /* ===== PROJECTS ===== */
+        #projects {
+            background: var(--bg2);
+        }
+
+        .project-card {
+            background: rgba(26, 32, 48, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 720px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="light"] .project-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(154, 107, 16, 0.1);
+            box-shadow: 0 15px 40px rgba(154, 107, 16, 0.08);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--teal), var(--gold));
+        }
+
+        .project-card:hover {
+            border-color: rgba(45, 212, 191, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px var(--shadow);
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: var(--teal-dim);
+            border: 1px solid rgba(45, 212, 191, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--teal);
+            font-size: 1.15rem;
+        }
+
+        [data-theme="light"] .project-icon {
+            background: rgba(11, 122, 106, 0.08);
+            border-color: rgba(11, 122, 106, 0.2);
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .project-meta {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.73rem;
+            color: var(--teal);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .project-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.78;
+        }
+
+        /* ===== CONTACT ===== */
+        #contact {
+            background: var(--bg3);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-intro {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.85;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            transition: all 0.3s;
+        }
+
+        [data-theme="light"] .contact-link {
+            box-shadow: 0 2px 8px rgba(18, 25, 55, 0.04);
+        }
+
+        .contact-link-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .contact-link-icon.mail {
+            background: var(--gold-dim);
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+        }
+
+        .contact-link-icon.li {
+            background: rgba(10, 102, 194, 0.12);
+            color: #0A66C2;
+            border: 1px solid rgba(10, 102, 194, 0.2);
+        }
+
+        .contact-link-icon.dl {
+            background: var(--teal-dim);
+            color: var(--teal);
+            border: 1px solid rgba(45, 212, 191, 0.2);
+        }
+
+        [data-theme="light"] .contact-link-icon.dl {
+            background: rgba(11, 122, 106, 0.08);
+            border-color: rgba(11, 122, 106, 0.2);
+        }
+
+        .contact-link-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .contact-link-label {
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .contact-link-value {
+            font-size: 0.87rem;
+        }
+
+        .contact-link-arrow {
+            margin-left: auto;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--border-gold);
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .contact-link:hover .contact-link-arrow {
+            color: var(--gold);
+            transform: translateX(3px);
+        }
+
+        /* FLIP CARD */
+        .flip-card {
+            width: 100%;
+            max-width: 340px;
+            height: 230px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front,
+        .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            border: 1px solid var(--border-gold);
+        }
+
+        .flip-front {
+            background: var(--surface);
+        }
+
+        [data-theme="light"] .flip-front {
+            box-shadow: 0 4px 20px rgba(154, 107, 16, 0.08);
+        }
+
+        .flip-back {
+            background: var(--bg3);
+            transform: rotateY(180deg);
+            gap: 1rem;
+        }
+
+        .flip-front-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .flip-front-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--heading);
+        }
+
+        .flip-hint {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .flip-back-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.84rem;
+            padding: 0.65rem 1.25rem;
+            background: var(--surface);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            width: 82%;
+            justify-content: center;
+        }
+
+        .flip-back-link i {
+            width: 16px;
+        }
+
+        .flip-back-link.email i {
+            color: var(--gold);
+        }
+
+        .flip-back-link.linkedin i {
+            color: #0A66C2;
+        }
+
+        .flip-back-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            padding: 1.75rem 2.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--heading);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-brand i {
+            color: var(--gold);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 0.15rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .footer-social {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .footer-social:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .footer-social.li:hover {
+            border-color: #0A66C2;
+            color: #0A66C2;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(26px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-text {
+                margin: 0 auto;
+                order: 2;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+
+            .hero-image-container {
+                max-width: 300px;
+            }
+
+            .hero-actions,
+            .hero-social-row {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .stat-item:nth-child(3) {
+                border-right: 1px solid var(--border);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--nav-bg);
+                backdrop-filter: blur(22px);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 1.5rem 2rem;
+                gap: 1.2rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .timeline::before {
+                left: 22px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 44px 1fr;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                grid-column: 2;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd) .exp-tags {
+                justify-content: flex-start;
+            }
+
+            .timeline-item:nth-child(odd) .exp-header {
+                flex-direction: row;
+            }
+
+            .timeline-item:nth-child(even) .timeline-empty {
+                display: none;
+            }
+
+            .timeline-dot {
+                grid-column: 1;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 4rem 1.25rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+
+            .hero {
+                padding: 7rem 1.25rem 3.5rem;
+            }
+
+            .flip-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="nav" id="navbar">
+        <a href="#home" class="nav-brand">
+            <div class="brand-icon"><i class="fas fa-heartbeat"></i></div>
+            Syed <span class="brand-dot">Hadi</span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about"><i class="fas fa-user"></i>About</a></li>
+            <li><a href="#experience"><i class="fas fa-briefcase"></i>Experience</a></li>
+            <li><a href="#skills"><i class="fas fa-star"></i>Skills</a></li>
+            <li><a href="#certifications"><i class="fas fa-certificate"></i>Certs</a></li>
+            <li><a href="#education"><i class="fas fa-graduation-cap"></i>Education</a></li>
+            <li><a href="#contact"><i class="fas fa-paper-plane"></i>Contact</a></li>
+            <li>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                    <span id="themeLabel">Light</span>
+                </button>
+            </li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-tag"><i class="fas fa-map-marker-alt"></i> Lahore, Punjab, Pakistan</div>
+                <h1 class="hero-name">Syed Hadi<br><em>Ul Hassan</em></h1>
+                <div class="hero-title"><span id="typed-text"></span><span class="cursor"></span></div>
+                <p class="hero-bio">Healthcare operations and recruitment professional with 2+ years managing
+                    onboarding,
+                    compliance, and staffing for U.S. healthcare facilities — bridging continents to keep care seamless.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-gold"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+                    <button class="btn btn-outline" onclick="downloadResume()"><i class="fas fa-file-arrow-down"></i>
+                        Download Resume</button>
+                </div>
+                <div class="hero-social-row">
+                    <a href="mailto:syedhadiulh@gmail.com" class="hero-social-link"><i class="fas fa-envelope"></i>
+                        syedhadiulh@gmail.com</a>
+                    <div class="hero-social-divider"></div>
+                    <a href="https://linkedin.com/in/syed-hadi-ul-hassan-38b60b2ba" target="_blank"
+                        class="hero-social-link"><i class="fab fa-linkedin"></i> LinkedIn Profile</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <img src="profilepic.png" alt="Syed Hadi Ul Hassan" decoding="async" fetchpriority="high">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-item fade-up">
+                <span class="stat-icon"><i class="fas fa-users-between-lines"></i></span>
+                <span class="stat-number">100+</span>
+                <span class="stat-label">Staff Managed</span>
+            </div>
+            <div class="stat-item fade-up">
+                <span class="stat-icon"><i class="fas fa-hospital-user"></i></span>
+                <span class="stat-number">2+</span>
+                <span class="stat-label">Years US Healthcare</span>
+            </div>
+            <div class="stat-item fade-up">
+                <span class="stat-icon"><i class="fas fa-building-circle-check"></i></span>
+                <span class="stat-number">2</span>
+                <span class="stat-label">Healthcare Partners</span>
+            </div>
+            <div class="stat-item fade-up">
+                <span class="stat-icon"><i class="fas fa-trophy"></i></span>
+                <span class="stat-number" style="font-size:1.5rem;line-height:1.3">Emp. of<br>Month</span>
+                <span class="stat-label">Award Recipient</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-inner">
+            <div class="section-label"><i class="fas fa-id-badge"></i> About Me</div>
+            <h2 class="section-title">The Professional <em>Behind the Work</em></h2>
+            <div class="about-grid">
+                <div class="about-visual fade-up">
+                    <div class="about-card">
+                        <div class="about-avatar">
+                            <img src="profilepic.png" alt="SH" loading="lazy" decoding="async">
+                        </div>
+                        <h3>Syed Hadi Ul Hassan</h3>
+                        <div class="role"><i class="fas fa-stethoscope"></i> Healthcare Operations Manager</div>
+                        <div class="about-meta">
+                            <div class="about-meta-item">
+                                <div class="meta-icon"><i class="fas fa-map-pin"></i></div>
+                                Lahore, Punjab, Pakistan
+                            </div>
+                            <div class="about-meta-item">
+                                <div class="meta-icon"><i class="fas fa-envelope"></i></div>
+                                <a href="mailto:syedhadiulh@gmail.com">syedhadiulh@gmail.com</a>
+                            </div>
+                            <div class="about-meta-item">
+                                <div class="meta-icon"><i class="fab fa-linkedin-in"></i></div>
+                                <a href="https://linkedin.com/in/syed-hadi-ul-hassan-38b60b2ba"
+                                    target="_blank">linkedin.com/in/syed-hadi-ul-hassan</a>
+                            </div>
+                            <div class="about-meta-item">
+                                <div class="meta-icon"><i class="fas fa-building"></i></div>
+                                EpicSoft Technologies · ATC Healthcare
+                            </div>
+                            <div class="about-meta-item">
+                                <div class="meta-icon"><i class="fas fa-graduation-cap"></i></div>
+                                BSc CS — Univ. of Central Punjab
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text fade-up">
+                    <p>Healthcare operations and recruitment professional with over <strong>two years of
+                            experience</strong> managing onboarding, compliance, and staffing for U.S. healthcare
+                        facilities. Specializes in OPWDD programs, DSP onboarding, and credentialing.</p>
+                    <p>Recognized as <strong>Employee of the Month</strong> for exceptional performance, combining
+                        operational efficiency with strong communication and problem-solving skills to ensure seamless
+                        client-staff coordination across time zones — bridging Lahore and New York with precision.</p>
+                    <div class="award-badge"><i class="fas fa-trophy"></i> Awarded Employee of the Month — EpicSoft
+                        Technologies</div>
+                    <div class="about-highlights">
+                        <div class="about-highlight"><i class="fas fa-shield-halved"></i> OPWDD Compliance</div>
+                        <div class="about-highlight"><i class="fas fa-fingerprint"></i> IdentoGO &amp; CBC</div>
+                        <div class="about-highlight"><i class="fas fa-vial"></i> Drug Test Coordination</div>
+                        <div class="about-highlight"><i class="fas fa-desktop"></i> Remote via RDP</div>
+                        <div class="about-highlight"><i class="fas fa-table-columns"></i> Excel Tracking Tools</div>
+                        <div class="about-highlight"><i class="fas fa-bolt"></i> Emergency Coverage</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="section-inner">
+            <div class="section-label"><i class="fas fa-briefcase"></i> Experience</div>
+            <h2 class="section-title">Career <em>Timeline</em></h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="exp-card">
+                            <div class="exp-header">
+                                <div class="exp-logo"><i class="fas fa-user-tie"></i></div>
+                                <div>
+                                    <div class="exp-company"><i class="fas fa-building"></i> EpicSoft Technologies ·
+                                        Lahore, On-site</div>
+                                    <div class="exp-role">Recruitment Specialist</div>
+                                    <div class="exp-period"><i class="fas fa-calendar-days"></i> Oct 2023 – Present
+                                        &nbsp;·&nbsp; 2 yrs 5 mos</div>
+                                </div>
+                            </div>
+                            <ul class="exp-bullets">
+                                <li>Managed schedules &amp; confirmed shifts for 100+ healthcare staff across multiple
+                                    U.S. facilities.</li>
+                                <li>Reviewed and verified staff credentials; ensured full OPWDD compliance
+                                    documentation.</li>
+                                <li>Experienced with NY Justice Center CBC, IdentoGO fingerprinting, and biometric
+                                    enrollment via RDP.</li>
+                                <li>Coordinated drug tests via Quest Diagnostics (NY State); managed job postings on
+                                    Indeed &amp; LinkedIn.</li>
+                                <li>Developed Excel-based tracking tools; handled emergencies and last-minute call-outs.
+                                </li>
+                                <li><strong style="color:var(--gold)">Awarded Employee of the Month</strong> for
+                                    outstanding performance.</li>
+                            </ul>
+                            <div class="exp-tags">
+                                <span class="exp-tag"><i class="fas fa-shield-halved"></i> OPWDD Compliance</span>
+                                <span class="exp-tag"><i class="fas fa-calendar-check"></i> Scheduling</span>
+                                <span class="exp-tag"><i class="fas fa-desktop"></i> RDP</span>
+                                <span class="exp-tag"><i class="fas fa-table"></i> Excel</span>
+                                <span class="exp-tag"><i class="fas fa-fingerprint"></i> IdentoGO</span>
+                                <span class="exp-tag"><i class="fas fa-vial"></i> Quest Diagnostics</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-empty"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-empty"></div>
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"
+                            style="background:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 20px var(--teal-dim)">
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="exp-card">
+                            <div class="exp-header">
+                                <div class="exp-logo"
+                                    style="background:var(--teal-dim);border-color:rgba(45,212,191,0.25);color:var(--teal)">
+                                    <i class="fas fa-hospital-user"></i>
+                                </div>
+                                <div>
+                                    <div class="exp-company"><i class="fas fa-location-dot"></i> ATC Healthcare · New
+                                        York, USA (Remote)</div>
+                                    <div class="exp-role">Healthcare Operations / Staffing Manager</div>
+                                    <div class="exp-period"><i class="fas fa-calendar-days"></i> Oct 2023 – Present
+                                        &nbsp;·&nbsp; Lahore, On-site</div>
+                                </div>
+                            </div>
+                            <ul class="exp-bullets">
+                                <li>End-to-end onboarding and compliance for DSPs, RNs, LPNs, CNAs across OPWDD
+                                    programs.</li>
+                                <li>Full-cycle recruiting: sourcing, interviews, evaluations, and hiring decisions.</li>
+                                <li>Primary contact between healthcare facilities, house managers, and staff.</li>
+                                <li>Oversaw background checks, NY Justice Center CBC, IdentoGO, drug screenings &amp;
+                                    health clearances.</li>
+                                <li>Maintained audit-ready employee files; assisted payroll with timekeeping
+                                    verification.</li>
+                                <li>Improved fill rates and retention through strategic relationship management.</li>
+                            </ul>
+                            <div class="exp-tags">
+                                <span class="exp-tag"><i class="fas fa-users"></i> Full-Cycle Recruiting</span>
+                                <span class="exp-tag"><i class="fas fa-database"></i> ATS/CRM</span>
+                                <span class="exp-tag"><i class="fas fa-id-card"></i> Credentialing</span>
+                                <span class="exp-tag"><i class="fas fa-magnifying-glass"></i> Background Checks</span>
+                                <span class="exp-tag"><i class="fas fa-coins"></i> Payroll Support</span>
+                                <span class="exp-tag"><i class="fas fa-user-plus"></i> DSP Onboarding</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-inner">
+            <div class="section-label"><i class="fas fa-layer-group"></i> Skills &amp; Endorsements</div>
+            <h2 class="section-title">Core <em>Competencies</em></h2>
+            <div class="skills-categories">
+
+                <div class="skill-category fade-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon"><i class="fas fa-hospital"></i></div>
+                        <div class="skill-cat-title">Healthcare Operations</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag large"><i class="fas fa-heartbeat"></i> Healthcare Staffing</span>
+                        <span class="skill-tag large"><i class="fas fa-shield-halved"></i> OPWDD Compliance</span>
+                        <span class="skill-tag medium"><i class="fas fa-user-plus"></i> DSP Onboarding</span>
+                        <span class="skill-tag medium"><i class="fas fa-id-card"></i> Credentialing</span>
+                        <span class="skill-tag"><i class="fas fa-user-nurse"></i> Nurse Recruitment</span>
+                        <span class="skill-tag"><i class="fas fa-vial"></i> Health Clearances</span>
+                        <span class="skill-tag"><i class="fas fa-clock"></i> Attendance Mgmt</span>
+                    </div>
+                </div>
+
+                <div class="skill-category fade-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon"><i class="fas fa-users"></i></div>
+                        <div class="skill-cat-title">Recruitment</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag large"><i class="fas fa-magnifying-glass-plus"></i> Recruiting</span>
+                        <span class="skill-tag large"><i class="fas fa-briefcase"></i> Staffing</span>
+                        <span class="skill-tag medium"><i class="fas fa-magnifying-glass"></i> Background Checks</span>
+                        <span class="skill-tag medium"><i class="fas fa-fingerprint"></i> Fingerprinting</span>
+                        <span class="skill-tag"><i class="fas fa-door-open"></i> Onboarding</span>
+                        <span class="skill-tag"><i class="fas fa-chalkboard-teacher"></i> Employee Training</span>
+                        <span class="skill-tag"><i class="fas fa-handshake"></i> Employee Relations</span>
+                    </div>
+                </div>
+
+                <div class="skill-category fade-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="skill-cat-title">Technical Skills</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag large"><i class="fas fa-desktop"></i> Remote Desktop (RDP)</span>
+                        <span class="skill-tag medium"><i class="fab fa-microsoft"></i> Microsoft Office</span>
+                        <span class="skill-tag medium"><i class="fas fa-database"></i> ATS / CRM</span>
+                        <span class="skill-tag"><i class="fas fa-envelope"></i> Email Management</span>
+                        <span class="skill-tag"><i class="fas fa-table"></i> Excel Tracking</span>
+                        <span class="skill-tag"><i class="fas fa-microchip"></i> New Technologies</span>
+                    </div>
+                </div>
+
+                <div class="skill-category fade-up">
+                    <div class="skill-cat-header">
+                        <div class="skill-cat-icon"><i class="fas fa-brain"></i></div>
+                        <div class="skill-cat-title">Professional Skills</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag large"><i class="fas fa-comments"></i> Communication</span>
+                        <span class="skill-tag large"><i class="fas fa-lightbulb"></i> Problem Solving</span>
+                        <span class="skill-tag medium"><i class="fas fa-hourglass-half"></i> Time Management</span>
+                        <span class="skill-tag medium"><i class="fas fa-people-group"></i> Team Coordination</span>
+                        <span class="skill-tag"><i class="fas fa-chess-queen"></i> Decision-Making</span>
+                        <span class="skill-tag"><i class="fas fa-route"></i> Strategic Planning</span>
+                        <span class="skill-tag"><i class="fas fa-chart-bar"></i> Analytical Skills</span>
+                        <span class="skill-tag"><i class="fas fa-headset"></i> Customer Service</span>
+                        <span class="skill-tag"><i class="fas fa-display"></i> Presentations</span>
+                        <span class="skill-tag"><i class="fas fa-scale-balanced"></i> Prof. Ethics</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+        <div class="section-inner">
+            <div class="section-label"><i class="fas fa-certificate"></i> Licenses &amp; Certifications</div>
+            <h2 class="section-title">Credentials &amp; <em>Training</em></h2>
+            <div class="certs-grid">
+
+                <div class="cert-card fade-up">
+                    <div class="cert-icon"><i class="fas fa-shield-halved"></i></div>
+                    <div>
+                        <div class="cert-name">Code of Conduct Pledge Certified (Justice Center)</div>
+                        <div class="cert-issuer"><i class="fas fa-building-columns"></i> OPWDD New York</div>
+                        <div class="cert-date"><i class="fas fa-calendar-check"></i> Feb 2026</div>
+                    </div>
+                </div>
+
+                <div class="cert-card fade-up">
+                    <div class="cert-icon"><i class="fas fa-lock"></i></div>
+                    <div>
+                        <div class="cert-name">2026 KnowBe4 Security Awareness Training</div>
+                        <div class="cert-issuer"><i class="fas fa-building"></i> KnowBe4</div>
+                        <div class="cert-date"><i class="fas fa-calendar-check"></i> Nov 2025</div>
+                    </div>
+                </div>
+
+                <div class="cert-card fade-up">
+                    <div class="cert-icon"><i class="fas fa-wifi"></i></div>
+                    <div>
+                        <div class="cert-name">Internet Security and You</div>
+                        <div class="cert-issuer"><i class="fas fa-briefcase"></i> On-the-Job Training</div>
+                        <div class="cert-date"><i class="fas fa-calendar-check"></i> Aug 2025</div>
+                    </div>
+                </div>
+
+                <div class="cert-card fade-up">
+                    <div class="cert-icon"><i class="fas fa-user-shield"></i></div>
+                    <div>
+                        <div class="cert-name">Staying Safe from Seasonal Scams</div>
+                        <div class="cert-issuer"><i class="fas fa-shield"></i> Security Training</div>
+                        <div class="cert-date"><i class="fas fa-calendar-check"></i> Sep 2025</div>
+                    </div>
+                </div>
+
+                <div class="cert-card fade-up">
+                    <div class="cert-icon"><i class="fas fa-hospital-user"></i></div>
+                    <div>
+                        <div class="cert-name">HIPAA Compliance</div>
+                        <div class="cert-issuer"><i class="fas fa-building"></i> EpicSoft Technologies</div>
+                        <div class="cert-date"><i class="fas fa-briefcase"></i> On-the-Job</div>
+                    </div>
+                </div>
+
+                <div class="cert-card fade-up">
+                    <div class="cert-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <div>
+                        <div class="cert-name">OPWDD Regulations &amp; DSP Onboarding</div>
+                        <div class="cert-issuer"><i class="fas fa-hospital"></i> ATC Healthcare</div>
+                        <div class="cert-date"><i class="fas fa-briefcase"></i> Practical Experience</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="section-inner">
+            <div class="section-label"><i class="fas fa-graduation-cap"></i> Education</div>
+            <h2 class="section-title">Academic <em>Background</em></h2>
+            <div class="edu-grid">
+
+                <div class="edu-card fade-up">
+                    <div class="edu-icon"><i class="fas fa-university"></i></div>
+                    <div class="edu-degree">Bachelor's in Computer Science</div>
+                    <div class="edu-school"><i class="fas fa-landmark"></i> University of Central Punjab</div>
+                    <div class="edu-period"><i class="fas fa-calendar"></i> Oct 2024 – Feb 2027</div>
+                </div>
+
+                <div class="edu-card fade-up">
+                    <div class="edu-icon"><i class="fas fa-flask"></i></div>
+                    <div class="edu-degree">F.Sc Pre-Engineering</div>
+                    <div class="edu-school"><i class="fas fa-landmark"></i> Punjab College</div>
+                    <div class="edu-period"><i class="fas fa-calendar"></i> Sep 2022 – Feb 2023</div>
+                </div>
+
+                <div class="edu-card fade-up">
+                    <div class="edu-icon"><i class="fas fa-school"></i></div>
+                    <div class="edu-degree">High School Diploma – Computer Science</div>
+                    <div class="edu-school"><i class="fas fa-landmark"></i> Cantt Public High School</div>
+                    <div class="edu-period"><i class="fas fa-circle-check"></i> Graduated</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-inner">
+            <div class="section-label"><i class="fas fa-rocket"></i> Projects</div>
+            <h2 class="section-title">Featured <em>Work</em></h2>
+            <div class="project-card fade-up">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-gears"></i></div>
+                    <div class="project-title">DSP Onboarding &amp; Compliance Optimization</div>
+                </div>
+                <div class="project-meta">
+                    <span><i class="fas fa-building"></i> EpicSoft Technologies</span>
+                    <span style="color:var(--text-dim)">·</span>
+                    <span><i class="fas fa-calendar"></i> Oct 2023 – Present</span>
+                </div>
+                <div class="project-desc">Streamlined onboarding workflows and compliance tracking for OPWDD programs
+                    across multiple U.S. healthcare facilities. Designed Excel-based tracking systems, reduced
+                    documentation errors, and improved onboarding completion rates — enabling faster, audit-ready hiring
+                    pipelines for DSPs, RNs, LPNs, and CNAs.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-inner">
+            <div class="section-label"><i class="fas fa-satellite-dish"></i> Contact</div>
+            <h2 class="section-title">Let's <em>Connect</em></h2>
+            <div class="contact-layout">
+                <div>
+                    <p class="contact-intro">Whether you're looking to fill a staffing need, collaborate on healthcare
+                        operations, or simply want to connect — I'm always open to meaningful conversations.</p>
+                    <div class="contact-links">
+                        <a href="mailto:syedhadiulh@gmail.com" class="contact-link">
+                            <div class="contact-link-icon mail"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-link-text">
+                                <span class="contact-link-label">Email</span>
+                                <span class="contact-link-value">syedhadiulh@gmail.com</span>
+                            </div>
+                            <i class="fas fa-arrow-right contact-link-arrow"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/syed-hadi-ul-hassan-38b60b2ba" target="_blank"
+                            class="contact-link">
+                            <div class="contact-link-icon li"><i class="fab fa-linkedin-in"></i></div>
+                            <div class="contact-link-text">
+                                <span class="contact-link-label">LinkedIn</span>
+                                <span class="contact-link-value">syed-hadi-ul-hassan</span>
+                            </div>
+                            <i class="fas fa-arrow-right contact-link-arrow"></i>
+                        </a>
+                        <a href="#" class="contact-link" onclick="downloadResume(); return false;">
+                            <div class="contact-link-icon dl"><i class="fas fa-file-arrow-down"></i></div>
+                            <div class="contact-link-text">
+                                <span class="contact-link-label">Resume</span>
+                                <span class="contact-link-value">Download PDF</span>
+                            </div>
+                            <i class="fas fa-arrow-right contact-link-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:center;align-items:flex-start;padding-top:0.5rem">
+                    <div class="flip-card" title="Hover to flip">
+                        <div class="flip-card-inner">
+                            <div class="flip-front">
+                                <div class="flip-front-icon"><i class="fas fa-id-card"></i></div>
+                                <div class="flip-front-text">Contact Card</div>
+                                <div class="flip-hint"><i class="fas fa-hand-pointer"></i> Hover to reveal</div>
+                            </div>
+                            <div class="flip-back">
+                                <a href="mailto:syedhadiulh@gmail.com" class="flip-back-link email">
+                                    <i class="fas fa-envelope"></i> syedhadiulh@gmail.com
+                                </a>
+                                <a href="https://linkedin.com/in/syed-hadi-ul-hassan-38b60b2ba" target="_blank"
+                                    class="flip-back-link linkedin">
+                                    <i class="fab fa-linkedin-in"></i> LinkedIn Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand"><i class="fas fa-heartbeat"></i> Syed Hadi Ul Hassan</div>
+                <div class="footer-copy">Healthcare Operations Manager · Lahore, Pakistan · © 2025</div>
+            </div>
+            <div class="footer-socials">
+                <a href="mailto:syedhadiulh@gmail.com" class="footer-social" aria-label="Email" title="Email"><i
+                        class="fas fa-envelope"></i></a>
+                <a href="https://linkedin.com/in/syed-hadi-ul-hassan-38b60b2ba" target="_blank" class="footer-social li"
+                    aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <button class="footer-social" id="footerTheme" aria-label="Toggle theme" title="Toggle theme">
+                    <i class="fas fa-sun" id="footerThemeIcon"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ===== THEME ===== */
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+        const footerTheme = document.getElementById('footerTheme');
+        const footerThemeIcon = document.getElementById('footerThemeIcon');
+
+        function setTheme(t) {
+            root.setAttribute('data-theme', t);
+            localStorage.setItem('theme', t);
+            const light = t === 'light';
+            themeIcon.className = light ? 'fas fa-moon' : 'fas fa-sun';
+            themeLabel.textContent = light ? 'Dark' : 'Light';
+            footerThemeIcon.className = light ? 'fas fa-moon' : 'fas fa-sun';
+        }
+        setTheme(localStorage.getItem('theme') || 'dark');
+        themeToggle.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+        footerTheme.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+        /* ===== HAMBURGER ===== */
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        /* ===== TYPING ===== */
+        const phrases = ['Healthcare Operations Manager', 'DSP Onboarding Specialist', 'OPWDD Compliance Expert', 'Staffing & Recruitment Lead'];
+        let pi = 0, ci = 0, del = false;
+        const typedEl = document.getElementById('typed-text');
+        function type() {
+            const cur = phrases[pi];
+            typedEl.textContent = del ? cur.slice(0, --ci) : cur.slice(0, ++ci);
+            if (!del && ci === cur.length) { del = true; setTimeout(type, 2000); return; }
+            if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
+            setTimeout(type, del ? 45 : 75);
+        }
+        type();
+
+        /* ===== SCROLL OBSERVER ===== */
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up, .timeline-item, .skill-category, .cert-card, .edu-card').forEach(el => obs.observe(el));
+        document.querySelectorAll('.cert-card').forEach((el, i) => el.style.transitionDelay = `${(i % 3) * 0.1}s`);
+        document.querySelectorAll('.edu-card').forEach((el, i) => el.style.transitionDelay = `${i * 0.12}s`);
+        document.querySelectorAll('.skill-category').forEach((el, i) => el.style.transitionDelay = `${i * 0.1}s`);
+        document.querySelectorAll('.stat-item').forEach((el, i) => el.style.transitionDelay = `${i * 0.1}s`);
+
+        /* ===== NAVBAR SHRINK ===== */
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').style.padding = window.scrollY > 60 ? '0.7rem 2.5rem' : '1.2rem 2.5rem';
+        });
+
+        /* ===== DOWNLOAD ===== */
+        function downloadResume() {
+            alert('📄 Resume download coming soon!\n\nPlease reach out via:\nsyedhadiulh@gmail.com');
+        }
+    </script>
+</body>
+
+</html>
